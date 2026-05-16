@@ -1,0 +1,509 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* =========== HEADER =========== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 60px;
+  background-color: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header__logo-icon {
+  font-size: 20px;
+}
+
+.header__logo-text {
+  font-size: 22px;
+  font-weight: 700;
+  color: #4a6cf7;
+  letter-spacing: 2px;
+}
+
+.header__count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: #555;
+}
+
+.header__count-icon {
+  font-size: 20px;
+}
+
+.header__count strong {
+  color: #333;
+}
+
+/* =========== MAIN =========== */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 40px 60px;
+}
+
+/* =========== FORM =========== */
+.note-form {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  margin-bottom: 28px;
+}
+
+.note-form__top {
+  margin-bottom: 16px;
+}
+
+.note-form__bottom {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.note-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.note-form__field--content {
+  flex: 1;
+}
+
+.note-form__label {
+  font-size: 13px;
+  color: #999;
+  font-weight: 500;
+}
+
+.note-form__input {
+  width: 340px;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  color: #333;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.note-form__input:focus {
+  border-color: #4a6cf7;
+}
+
+.note-form__textarea {
+  width: 100%;
+  height: 80px;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  color: #333;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.note-form__textarea:focus {
+  border-color: #4a6cf7;
+}
+
+.note-form__input::placeholder,
+.note-form__textarea::placeholder {
+  color: #bbb;
+}
+
+/* =========== RIGHT SIDE OF FORM =========== */
+.note-form__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 210px;
+}
+
+/* =========== RADIO BUTTONS =========== */
+fieldset {
+  all: unset;
+}
+
+legend {
+  all: unset;
+  font-size: 13px;
+  color: #999;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.radio-list {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.radio {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+
+.radio[value="yellow"] { background-color: #E8C84A; }
+.radio[value="green"]  { background-color: #7EC86A; }
+.radio[value="blue"]   { background-color: #5BC8D8; }
+.radio[value="red"]    { background-color: #E07070; }
+.radio[value="purple"] { background-color: #C870D8; }
+
+.radio:checked {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px #4a6cf7;
+}
+
+/* =========== ADD BUTTON =========== */
+.btn-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: #4a6cf7;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  white-space: nowrap;
+  align-self: flex-end;
+}
+
+.btn-add:hover {
+  background-color: #3558e0;
+}
+
+.btn-add:active {
+  transform: scale(0.98);
+}
+
+.btn-add__icon {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* =========== FILTER =========== */
+.filter-box {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.filter-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+  user-select: none;
+}
+
+.filter-checkbox {
+  display: none;
+}
+
+.filter-custom-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #bbb;
+  border-radius: 4px;
+  display: inline-block;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.filter-checkbox:checked + .filter-custom-checkbox {
+  background-color: #4a6cf7;
+  border-color: #4a6cf7;
+}
+
+.filter-checkbox:checked + .filter-custom-checkbox::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 4px;
+  width: 6px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+/* =========== NOTES LIST =========== */
+.notes-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.notes-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #999;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 60px 20px;
+}
+
+/* =========== NOTE CARD =========== */
+.note-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  animation: noteAppear 0.3s ease;
+}
+
+@keyframes noteAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.note-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 12px 12px 0 0;
+}
+
+/* Note header colors */
+.note-card--yellow .note-card__header { background-color: #E8C84A; }
+.note-card--green  .note-card__header { background-color: #7EC86A; }
+.note-card--blue   .note-card__header { background-color: #5BC8D8; }
+.note-card--red    .note-card__header { background-color: #E07070; }
+.note-card--purple .note-card__header { background-color: #C870D8; }
+
+.note-card__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-card__actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.note-card__btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.2s, transform 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.note-card__btn:hover {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.note-card__btn--favorite.is-favorite {
+  opacity: 1;
+}
+
+.note-card__body {
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #444;
+  flex: 1;
+}
+
+/* =========== MESSAGES =========== */
+.messages-box {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  pointer-events: auto;
+  animation: messageIn 0.35s ease forwards;
+}
+
+.message--success {
+  background-color: #3cb878;
+}
+
+.message--error {
+  background-color: #e05050;
+}
+
+.message--info {
+  background-color: #4a6cf7;
+}
+
+.message__icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes messageOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+.message.hiding {
+  animation: messageOut 0.35s ease forwards;
+}
+
+/* =========== RESPONSIVE (375px) =========== */
+@media (max-width: 600px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  .main {
+    padding: 16px 16px 40px;
+  }
+
+  .note-form {
+    padding: 16px;
+  }
+
+  .note-form__bottom {
+    flex-direction: column;
+  }
+
+  .note-form__right {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .note-form__input {
+    width: 100%;
+  }
+
+  .btn-add {
+    align-self: auto;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .notes-list {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-box {
+    justify-content: flex-start;
+  }
+
+  .messages-box {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .notes-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

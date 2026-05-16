@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__logo">
+      <span class="header__logo-icon">📝</span>
+      <span class="header__logo-text">NOTES</span>
+    </div>
+    <div class="header__count">
+      <span class="header__count-icon">📋</span>
+      <span>Total notes: <strong class="notes-count">0</strong></span>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <form class="note-form" name="notes">
+      <div class="note-form__top">
+        <div class="note-form__field">
+          <label class="note-form__label" for="note-title">Note title</label>
+          <input
+            class="note-form__input"
+            id="note-title"
+            name="title"
+            type="text"
+            placeholder="Enter a title for your new note…"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="note-form__bottom">
+        <div class="note-form__field note-form__field--content">
+          <label class="note-form__label" for="note-content">Note description</label>
+          <textarea
+            class="note-form__textarea"
+            id="note-content"
+            name="content"
+            placeholder="Enter a description for your new note…"
+          ></textarea>
+        </div>
+
+        <div class="note-form__right">
+          <fieldset class="fieldset">
+            <legend class="note-form__label">Choose note color</legend>
+            <ul class="radio-list">
+              <li>
+                <input checked class="radio" type="radio" name="color" value="yellow" aria-label="yellow" />
+              </li>
+              <li>
+                <input class="radio" type="radio" name="color" value="green" aria-label="green" />
+              </li>
+              <li>
+                <input class="radio" type="radio" name="color" value="blue" aria-label="blue" />
+              </li>
+              <li>
+                <input class="radio" type="radio" name="color" value="red" aria-label="red" />
+              </li>
+              <li>
+                <input class="radio" type="radio" name="color" value="purple" aria-label="purple" />
+              </li>
+            </ul>
+          </fieldset>
+
+          <button class="btn-add" type="submit">
+            <span class="btn-add__icon">+</span>
+            Add note
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div class="filter-box">
+      <label class="filter-label">
+        <input class="filter-checkbox" type="checkbox" id="filter-favorite" />
+        <span class="filter-custom-checkbox"></span>
+        Show only favourite notes
+      </label>
+    </div>
+
+    <ul class="notes-list">
+    </ul>
+
+    <div class="messages-box">
+    </div>
+
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
